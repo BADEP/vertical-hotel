@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!--Report for hotel folio -->
     <record id="report_hotel_management" model="ir.actions.report">

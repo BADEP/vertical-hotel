@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!-- Form view of hotel folio -->
     <record id="view_hotel_folio_form" model="ir.ui.view">

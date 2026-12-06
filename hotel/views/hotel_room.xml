@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!--======== Floor ======== -->
     <!-- Form view of hotel floor -->
@@ -267,17 +268,17 @@
                                 <div class="oe_kanban_bottom_right">
                                     <a
                                         t-if="record.status.raw_value === 'available'"
+                                        class="oe_kanban_status oe_kanban_status_green "
                                         type="object"
                                         string="Available"
                                         name="set_room_status_occupied"
-                                        class="oe_kanban_status oe_kanban_status_green "
                                     />
                                     <a
                                         t-if="record.status.raw_value === 'occupied'"
+                                        class="oe_kanban_status oe_kanban_status_red "
                                         type="object"
                                         string="occupied"
                                         name="set_room_status_available"
-                                        class="oe_kanban_status oe_kanban_status_red "
                                     />
                                 </div>
                             </div>

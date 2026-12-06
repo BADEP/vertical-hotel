@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <menuitem id="hotel_management_menu" name="Hotel Management" />
     <menuitem
@@ -40,8 +40,8 @@
         sequence="2"
     />
     <menuitem
-        name="Amenity Types"
         id="menu_action_hotel_room_amenities_type_view_form"
+        name="Amenity Types"
         action="action_hotel_room_amenities_type_view_form"
         sequence="3"
         parent="hotel.menu_amenity"
@@ -67,8 +67,8 @@
         sequence="4"
     />
     <menuitem
-        name="Generate Folio"
         id="menu_open_hotel_folio1_form_tree_all"
+        name="Generate Folio"
         action="open_hotel_folio1_form_tree_all"
         sequence="5"
         parent="menu_all_folio"
@@ -80,8 +80,8 @@
         sequence="2"
     />
     <menuitem
-        name="Service Types"
         id="menu_open_hotel_service_type_form_tree"
+        name="Service Types"
         action="open_hotel_service_type_form_tree"
         sequence="9"
         parent="hotel.menu_hotel_service"
