@@ -8,7 +8,7 @@ from odoo.fields import Domain
 class HotelServices(models.Model):
     _name = "hotel.services"
     _description = "Hotel Services and its charges"
-    _inherits = {"product.product": "product_id"}
+    _inherits = {"product.product": "product_id"}  # noqa: RUF012
 
     product_id = fields.Many2one(
         "product.product",
@@ -50,7 +50,7 @@ class HotelServices(models.Model):
 class HotelServiceType(models.Model):
     _name = "hotel.service.type"
     _description = "Service Type"
-    _inherits = {"product.category": "product_categ_id"}
+    _inherits = {"product.category": "product_categ_id"}  # noqa: RUF012
     _rec_name = "name"
 
     service_id = fields.Many2one("hotel.service.type", "Service Category")

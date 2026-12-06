@@ -9,15 +9,14 @@ from odoo.exceptions import ValidationError
 class HotelFolioLine(models.Model):
     _name = "hotel.folio.line"
     _description = "Hotel Folio Line"
-    _inherits = {"sale.order.line": "order_line_id"}
+    _inherits = {"sale.order.line": "order_line_id"}  # noqa: RUF012
 
     order_line_id = fields.Many2one(
         "sale.order.line",
-        "Order Line",
         required=True,
         ondelete="cascade",
     )
-    folio_id = fields.Many2one("hotel.folio", "Folio", ondelete="cascade")
+    folio_id = fields.Many2one("hotel.folio", ondelete="cascade")
     checkin_date = fields.Datetime("Check In", required=True)
     checkout_date = fields.Datetime("Check Out", required=True)
     is_reserved = fields.Boolean(help="True when folio line created from Reservation")
@@ -102,14 +101,17 @@ class HotelFolioLine(models.Model):
                         """less than the Check Out Date!"""
                     )
                 )
-            if rec.folio_id.date_order and rec.checkin_date:
-                if rec.checkin_date.date() < rec.folio_id.date_order.date():
-                    raise ValidationError(
-                        rec.env._(
-                            """Room line check in date should be """
-                            """greater than the current date."""
-                        )
+            if (
+                rec.folio_id.date_order
+                and rec.checkin_date
+                and rec.checkin_date.date() < rec.folio_id.date_order.date()
+            ):
+                raise ValidationError(
+                    rec.env._(
+                        """Room line check in date should be """
+                        """greater than the current date."""
                     )
+                )
 
     def unlink(self):
         """
@@ -160,7 +162,9 @@ class HotelFolioLine(models.Model):
             "product_uom_id": self.product_id.uom_id,
             "product_uom_qty": self.product_uom_qty,
             "price_unit": self.product_id.list_price,
-            "tax_ids": self.product_id.taxes_id,
+            "tax_ids": self.product_id.taxes_id._filter_taxes_by_company(
+                self.company_id
+            ),
         }
         self.update(vals)
 

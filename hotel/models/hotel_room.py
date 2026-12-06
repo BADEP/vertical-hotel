@@ -18,7 +18,7 @@ class HotelFloor(models.Model):
 class HotelRoom(models.Model):
     _name = "hotel.room"
     _description = "Hotel Room"
-    _inherits = {"product.product": "product_id"}
+    _inherits = {"product.product": "product_id"}  # noqa: RUF012
 
     product_id = fields.Many2one(
         "product.product",
@@ -38,7 +38,7 @@ class HotelRoom(models.Model):
         "hotel.room.type", "Room Category", required=True, ondelete="restrict"
     )
     room_amenities_ids = fields.Many2many(
-        "hotel.room.amenities", string="Room Amenities", help="List of room amenities."
+        "hotel.room.amenities", help="List of room amenities."
     )
     status = fields.Selection(
         [("available", "Available"), ("occupied", "Occupied")],
@@ -111,7 +111,7 @@ class HotelRoom(models.Model):
 class HotelRoomType(models.Model):
     _name = "hotel.room.type"
     _description = "Room Type"
-    _inherits = {"product.category": "product_categ_id"}
+    _inherits = {"product.category": "product_categ_id"}  # noqa: RUF012
     _rec_name = "name"
 
     categ_id = fields.Many2one("hotel.room.type", "Category")
@@ -194,7 +194,7 @@ class HotelRoomType(models.Model):
 class HotelRoomAmenitiesType(models.Model):
     _name = "hotel.room.amenities.type"
     _description = "amenities Type"
-    _inherits = {"product.category": "product_categ_id"}
+    _inherits = {"product.category": "product_categ_id"}  # noqa: RUF012
     _order = "name"
 
     amenity_id = fields.Many2one("hotel.room.amenities.type", "Category")
@@ -281,7 +281,7 @@ class HotelRoomAmenitiesType(models.Model):
 class HotelRoomAmenities(models.Model):
     _name = "hotel.room.amenities"
     _description = "Room amenities"
-    _inherits = {"product.product": "product_id"}
+    _inherits = {"product.product": "product_id"}  # noqa: RUF012
 
     product_id = fields.Many2one(
         "product.product",

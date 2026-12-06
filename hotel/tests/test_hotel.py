@@ -1,8 +1,9 @@
 # Copyright (C) 2024-TODAY Serpent Consulting Services Pvt. Ltd. (<http://www.serpentcs.com>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 
+from odoo import fields
 from odoo.tests import common
 
 
@@ -14,8 +15,8 @@ class TestHotel(common.TransactionCase):
         self.hotel_folio_line = self.env["hotel.folio.line"]
         self.warehouse = self.env.ref("stock.warehouse0")
         self.partner = self.env["res.partner"].create({"name": "Test Partner"})
-        cur_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        self.checkin_date = datetime.now() + timedelta(days=1)
+        cur_date = fields.Datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        self.checkin_date = fields.Datetime.now() + timedelta(days=1)
         self.checkout_date = self.checkin_date + timedelta(days=2)
 
         self.price_list = self.env["product.pricelist"].create(
@@ -67,7 +68,10 @@ class TestHotel(common.TransactionCase):
         self.assertEqual(folio_line.name, room.product_id.name)
         self.assertEqual(folio_line.product_uom_id, room.product_id.uom_id)
         self.assertEqual(folio_line.price_unit, room.product_id.list_price)
-        self.assertEqual(folio_line.tax_ids, room.product_id.taxes_id)
+        self.assertEqual(
+            folio_line.tax_ids,
+            room.product_id.taxes_id._filter_taxes_by_company(folio_line.company_id),
+        )
 
     def test_folio_line_onchange_product_id_warning(self):
         """A product warning message is returned to the user."""
@@ -106,7 +110,10 @@ class TestHotel(common.TransactionCase):
         self.assertEqual(service_line.name, service.name)
         self.assertEqual(service_line.product_uom_id, service.uom_id)
         self.assertEqual(service_line.price_unit, service.list_price)
-        self.assertEqual(service_line.tax_ids, service.taxes_id)
+        self.assertEqual(
+            service_line.tax_ids,
+            service.taxes_id._filter_taxes_by_company(service_line.company_id),
+        )
 
     def test_service_line_onchange_product_id_warning(self):
         """A product warning message is returned to the user."""

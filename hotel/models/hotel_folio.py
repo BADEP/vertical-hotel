@@ -3,6 +3,7 @@
 
 from collections import defaultdict
 from datetime import timedelta
+from itertools import pairwise
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -23,7 +24,7 @@ class FolioRoomLine(models.Model):
 class HotelFolio(models.Model):
     _name = "hotel.folio"
     _description = "hotel folio"
-    _inherits = {"sale.order": "order_id"}
+    _inherits = {"sale.order": "order_id"}  # noqa: RUF012
     _rec_name = "order_id"
 
     def _compute_display_name(self):
@@ -53,7 +54,7 @@ class HotelFolio(models.Model):
         return fields.Datetime.to_string(checkout_date)
 
     name = fields.Char("Folio Number", index=True, default="New")
-    order_id = fields.Many2one("sale.order", "Order", required=True, ondelete="cascade")
+    order_id = fields.Many2one("sale.order", required=True, ondelete="cascade")
     checkin_date = fields.Datetime(
         "Check In",
         required=True,
@@ -116,7 +117,7 @@ class HotelFolio(models.Model):
             for product_lines in grouped.values():
                 sorted_lines = sorted(product_lines, key=lambda line: line.checkin_date)
 
-                for current, nxt in zip(sorted_lines, sorted_lines[1:], strict=False):
+                for current, nxt in pairwise(sorted_lines):
                     if current.checkout_date > nxt.checkin_date:
                         raise ValidationError(
                             self.env._(
@@ -173,13 +174,12 @@ class HotelFolio(models.Model):
         for order in self.order_id:
             order.state = "sale"
             order.invoice_status = "to invoice"
-            if not order.project_account_id:
-                if order.order_line.filtered(
-                    lambda line: line.product_id.invoice_policy == "cost"
-                ):
-                    order._create_analytic_account()
+            if not order.project_account_id and order.order_line.filtered(
+                lambda line: line.product_id.invoice_policy == "cost"
+            ):
+                order._create_analytic_account()
             config_parameter_obj = self.env["ir.config_parameter"]
-            if config_parameter_obj.sudo().get_param("sale.auto_done_setting"):
+            if config_parameter_obj.sudo().get_bool("sale.auto_done_setting"):
                 self.order_id.action_done()
 
     def action_cancel_draft(self):

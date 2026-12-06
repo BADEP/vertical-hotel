@@ -14,7 +14,7 @@
     "demo": ["demo/hotel_data.xml"],
     "data": [
         "security/hotel_security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/hotel_sequence.xml",
         "report/report_view.xml",
         "report/hotel_folio_report_template.xml",

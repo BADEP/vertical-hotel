@@ -11,7 +11,7 @@ from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 class HotelServiceLine(models.Model):
     _name = "hotel.service.line"
     _description = "Hotel service line"
-    _inherits = {"sale.order.line": "service_line_id"}
+    _inherits = {"sale.order.line": "service_line_id"}  # noqa: RUF012
 
     def copy(self, default=None):
         """
@@ -22,11 +22,10 @@ class HotelServiceLine(models.Model):
 
     service_line_id = fields.Many2one(
         "sale.order.line",
-        "Service Line",
         required=True,
         ondelete="cascade",
     )
-    folio_id = fields.Many2one("hotel.folio", "Folio", ondelete="cascade")
+    folio_id = fields.Many2one("hotel.folio", ondelete="cascade")
     ser_checkin_date = fields.Datetime("From Date")
     ser_checkout_date = fields.Datetime("To Date")
 
@@ -74,7 +73,9 @@ class HotelServiceLine(models.Model):
             "product_uom_id": self.product_id.uom_id,
             "product_uom_qty": self.product_uom_qty,
             "price_unit": self.product_id.list_price,
-            "tax_ids": self.product_id.taxes_id,
+            "tax_ids": self.product_id.taxes_id._filter_taxes_by_company(
+                self.company_id
+            ),
         }
 
         self.update(vals)
